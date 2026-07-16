@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODUCTIVITY DASHBOARD </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Theme applied before paint to avoid flash -->
+<script>
+  (function() {
+    var saved = localStorage.getItem('panel-theme');
+    document.documentElement.setAttribute('data-theme', saved || 'dark');
+  })();
+</script>
+
+<div id="app" data-bg="day">
+
+  <!-- ===================== HEADER / TOP BAR ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-text">PRODUCTIVITY DASHBOARD</span>
+    </div>
+
+    <div class="clock" id="clock">
+      <div class="clock-time" id="clockTime">--:--:--</div>
+      <div class="clock-date" id="clockDate">— — —</div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="weather-chip" id="weatherChip">
+        <span class="weather-chip-icon" id="weatherIcon">◌</span>
+        <span class="weather-chip-temp" id="weatherTemp">--°</span>
+        <span class="weather-chip-loc" id="weatherLoc">Locating…</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== DASHBOARD (module grid) ===================== -->
+  <main class="dashboard" id="dashboard">
+
+    <button class="module-card" data-target="todo">
+      <span class="module-index">01</span>
+      <span class="module-icon">✓</span>
+      <span class="module-title">Todo List</span>
+      <span class="module-sub" id="todoSummary">No tasks yet</span>
+    </button>
+
+    <button class="module-card" data-target="planner">
+      <span class="module-index">02</span>
+      <span class="module-icon">▤</span>
+      <span class="module-title">Daily Planner</span>
+      <span class="module-sub" id="plannerSummary">Plan your hours</span>
+    </button>
+
+    <button class="module-card" data-target="goals">
+      <span class="module-index">03</span>
+      <span class="module-icon">◎</span>
+      <span class="module-title">Daily Goals</span>
+      <span class="module-sub" id="goalsSummary">0 of 0 completed</span>
+    </button>
+
+    <button class="module-card" data-target="pomodoro">
+      <span class="module-index">04</span>
+      <span class="module-icon">◷</span>
+      <span class="module-title">Focus Timer</span>
+      <span class="module-sub" id="pomodoroSummary">25:00 ready</span>
+    </button>
+
+    <button class="module-card" data-target="quote">
+      <span class="module-index">05</span>
+      <span class="module-icon">❝</span>
+      <span class="module-title">Motivation</span>
+      <span class="module-sub">A quote to start with</span>
+    </button>
+
+  </main>
+
+  <!-- ===================== FEATURE: TODO LIST ===================== -->
+  <section class="feature" id="feature-todo" hidden>
+    <div class="feature-head">
+      <button class="back-btn" data-back>← Back</button>
+      <h2><span class="feature-index">01</span> Todo List</h2>
+    </div>
+    <div class="feature-body narrow">
+      <form class="row-form" id="todoForm">
+        <input type="text" id="todoInput" placeholder="What needs doing?" autocomplete="off" maxlength="140">
+        <button type="submit">Add task</button>
+      </form>
+      <ul class="task-list" id="todoList"></ul>
+      <p class="empty-note" id="todoEmpty">Nothing on the list. Add your first task above.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE: DAILY PLANNER ===================== -->
+  <section class="feature" id="feature-planner" hidden>
+    <div class="feature-head">
+      <button class="back-btn" data-back>← Back</button>
+      <h2><span class="feature-index">02</span> Daily Planner</h2>
+    </div>
+    <div class="feature-body narrow">
+      <div class="planner-list" id="plannerList"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE: DAILY GOALS ===================== -->
+  <section class="feature" id="feature-goals" hidden>
+    <div class="feature-head">
+      <button class="back-btn" data-back>← Back</button>
+      <h2><span class="feature-index">03</span> Daily Goals</h2>
+    </div>
+    <div class="feature-body narrow">
+      <form class="row-form" id="goalForm">
+        <input type="text" id="goalInput" placeholder="Set a goal for today" autocomplete="off" maxlength="100">
+        <button type="submit">Add goal</button>
+      </form>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalProgressFill"></div>
+      </div>
+      <div class="progress-label" id="goalProgressLabel">0 of 0 completed</div>
+      <ul class="task-list" id="goalList"></ul>
+      <p class="empty-note" id="goalEmpty">No goals yet. What matters most today?</p>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE: POMODORO ===================== -->
+  <section class="feature" id="feature-pomodoro" hidden>
+    <div class="feature-head">
+      <button class="back-btn" data-back>← Back</button>
+      <h2><span class="feature-index">04</span> Focus Timer</h2>
+    </div>
+    <div class="feature-body centered">
+      <div class="session-label" id="sessionLabel">Work Session</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn primary" id="timerStart">Start</button>
+        <button class="timer-btn" id="timerPause">Pause</button>
+        <button class="timer-btn" id="timerReset">Reset</button>
+      </div>
+      <div class="timer-modes">
+        <button class="mode-btn active" data-mins="25">25 min</button>
+        <button class="mode-btn" data-mins="5">5 min break</button>
+        <button class="mode-btn" data-mins="15">15 min break</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE: MOTIVATION QUOTE ===================== -->
+  <section class="feature" id="feature-quote" hidden>
+    <div class="feature-head">
+      <button class="back-btn" data-back>← Back</button>
+      <h2><span class="feature-index">05</span> Motivation</h2>
+    </div>
+    <div class="feature-body centered">
+      <blockquote class="quote-text" id="quoteText">Loading a quote…</blockquote>
+      <div class="quote-author" id="quoteAuthor"></div>
+      <button class="timer-btn primary" id="quoteNewBtn">New quote</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
